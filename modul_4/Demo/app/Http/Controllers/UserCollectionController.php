@@ -14,6 +14,7 @@ class UserCollectionController extends Controller
     /**
      * Tampilkan koleksi media milik user.
      */
+    // GET /api/users/{user}/collection: daftar koleksi user; status 200.
     public function index(User $user): AnonymousResourceCollection
     {
         return MediaResource::collection($user->media);
@@ -22,6 +23,7 @@ class UserCollectionController extends Controller
     /**
      * Tambahkan media ke dalam koleksi user.
      */
+    // POST /api/users/{user}/collection: attach media ke koleksi; status 409 jika sudah ada, 201 jika berhasil.
     public function store(Request $request, User $user): JsonResponse
     {
         $validated = $request->validate([
@@ -35,6 +37,7 @@ class UserCollectionController extends Controller
 
         // Cek apakah media sudah ada di koleksi user
         if ($user->media()->where('media.id', $mediaId)->exists()) {
+            // Media sudah ada di koleksi, sehingga permintaan ditolak dengan status 409.
             return response()->json([
                 'message' => 'Media sudah ada di koleksi.',
             ], 409);
@@ -50,10 +53,12 @@ class UserCollectionController extends Controller
     /**
      * Hapus media dari koleksi user.
      */
+    // DELETE /api/users/{user}/collection/{media}: detach media; status 404 jika tidak ada, 200 jika berhasil.
     public function destroy(User $user, Media $media): JsonResponse
     {
         // Cek apakah media benar-benar ada di koleksi user
         if (! $user->media()->where('media.id', $media->id)->exists()) {
+            // Media tidak ada di koleksi user, sehingga respons menggunakan status 404.
             return response()->json([
                 'message' => 'Media tidak ditemukan dalam koleksi user.',
             ], 404);

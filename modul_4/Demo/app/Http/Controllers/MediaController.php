@@ -14,6 +14,7 @@ class MediaController extends Controller
     /**
      * Tampilkan daftar media dengan filter opsional dan pagination.
      */
+    // GET /api/media: daftar media dengan filter search/aura/type dan pagination; status 200.
     public function index(Request $request): AnonymousResourceCollection
     {
         $query = Media::query()->with('users');
@@ -39,6 +40,7 @@ class MediaController extends Controller
     /**
      * Buat data media baru.
      */
+    // POST /api/media: simpan media baru melalui StoreMediaRequest; status 201 (validasi gagal: 422).
     public function store(StoreMediaRequest $request): JsonResponse
     {
         $media = Media::create($request->validated());
@@ -51,6 +53,7 @@ class MediaController extends Controller
     /**
      * Detail satu media beserta pengguna yang mengoleksinya.
      */
+    // GET /api/media/{media}: detail media beserta relasi users; status 200 (404 otomatis via route model binding).
     public function show(Media $media): MediaResource
     {
         // Eager load relasi users agar dimuat oleh whenLoaded
@@ -60,6 +63,7 @@ class MediaController extends Controller
     /**
      * Perbarui data media (PATCH).
      */
+    // PATCH /api/media/{media}: ubah sebagian data media; status 200.
     public function update(StoreMediaRequest $request, Media $media): JsonResponse
     {
         $media->update($request->validated());
@@ -72,6 +76,7 @@ class MediaController extends Controller
     /**
      * Hapus data media.
      */
+    // DELETE /api/media/{media}: hapus media; status 200.
     public function destroy(Media $media): JsonResponse
     {
         $media->delete();
