@@ -1,3 +1,18 @@
 # File sistem
 desktop.ini
 Thumbs.db
+
+# Environment dan secret
+.env
+.env.*
+!.env.example
+
+# Dependencies
+**/node_modules/
+
+# Runtime/build output
+*.log
+*.err
+*.pid
+*.phpunit.result.cache
+preflight.out
