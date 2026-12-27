@@ -42,9 +42,7 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Login berhasil.',
-            'access_token' => $token,
-            'token_type' => 'bearer',
-            'expires_in' => auth('api')->factory()->getTTL() * 60,
+            'token' => $token,
             'user' => new UserResource(auth('api')->user()),
         ], 200);
     }

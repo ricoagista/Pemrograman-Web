@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(CreatorSeeder::class);
 
-        // 3 pengguna (statis, salah satunya Rico)
+        // Akun demo: creator@flipplay.test / password123 dan user@flipplay.test / password123.
         $rico = User::firstOrCreate(
             ['email' => 'rico@flipplay.test'],
             [

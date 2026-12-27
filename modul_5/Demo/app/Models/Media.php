@@ -19,6 +19,9 @@ class Media extends Model
         'aura',
         'type',
         'file_path',
+        'thumbnail_path',
+        'description',
+        'release_year',
     ];
 
     /**

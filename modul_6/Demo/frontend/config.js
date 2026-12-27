@@ -1,0 +1,1 @@
+window.APP_CONFIG={API_BASE_URL:`${location.protocol}//${location.hostname}:8000`};

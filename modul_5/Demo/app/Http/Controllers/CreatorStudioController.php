@@ -36,7 +36,8 @@ class CreatorStudioController extends Controller
         $data = $request->safe()->except(['file']);
 
         if ($request->hasFile('file')) {
-            $data['file_path'] = $request->file('file')->store('thumbnails', 'public');
+            $data['file_path'] = $request->file('file')->store('media', 'public');
+            $data['thumbnail_path'] = $data['file_path'];
         }
 
         $media = Media::create($data);
@@ -56,7 +57,8 @@ class CreatorStudioController extends Controller
                 Storage::disk('public')->delete($media->file_path);
             }
 
-            $data['file_path'] = $request->file('file')->store('thumbnails', 'public');
+            $data['file_path'] = $request->file('file')->store('media', 'public');
+            $data['thumbnail_path'] = $data['file_path'];
         }
 
         $media->update($data);

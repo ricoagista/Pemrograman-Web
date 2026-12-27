@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Controllers;
+use App\Http\Requests\{RegisterRequest,LoginRequest}; use App\Models\User;
+class AuthController extends Controller { public function register(RegisterRequest $r){$u=User::create($r->validated());return response()->json(['message'=>'Registrasi berhasil','user'=>$u],201);} public function login(LoginRequest $r){$t=auth('api')->attempt($r->validated());if(!$t)return response()->json(['message'=>'Invalid email or password'],401);return response()->json(['message'=>'Login berhasil','user'=>auth('api')->user(),'token'=>$t]);} public function me(){return response()->json(auth('api')->user());} public function logout(){auth('api')->logout();return response()->json(['message'=>'Logout berhasil']);} }
