@@ -1,4 +1,4 @@
-# FlipPlay – Demo Modul 6
+# FlipPlay
 
 FlipPlay adalah aplikasi media dengan Laravel REST API + JWT sebagai backend dan HTML/CSS/JavaScript statis sebagai frontend terpisah. Backend berjalan di `http://127.0.0.1:8000`, frontend di `http://127.0.0.1:5173`.
 
@@ -30,7 +30,7 @@ npm install
 npm start
 ```
 
-Atau dari folder Demo jalankan `./start-demo.ps1` (skrip memakai PHP Laragon pada path yang tercantum di dalamnya). Buka `http://127.0.0.1:5173/index.html`.
+Atau dari root proyek jalankan `./start-demo.ps1` (skrip memakai PHP Laragon pada path yang tercantum di dalamnya). Buka `http://127.0.0.1:5173/index.html`.
 
 Tes browser setelah kedua server aktif:
 
