@@ -2,7 +2,7 @@
     <nav class="max-w-6xl mx-auto px-6 min-h-11 py-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-6"><a href="index.html" class="text-[14px] font-semibold tracking-tight text-white hover:text-[#cccccc] transition">FlipPlay</a></div>
       <div class="flex flex-wrap items-center justify-end gap-3 sm:gap-4 text-[12px] text-[#cccccc]">
-        <a href="index.html" class="hover:text-white transition">Home</a><a href="index.html#fitur" class="hover:text-white transition">Fitur</a><a href="index.html#vibe-grid" class="hover:text-white transition">Vibe Grid</a><a href="collection.html" class="hover:text-white transition font-medium">Collection</a><span id="navbar-auth" class="flex items-center gap-3 border-l border-[#333333] pl-3 sm:pl-4"></span>
+        <a href="index.html" class="hover:text-white transition">Home</a><a href="index.html#fitur" class="hover:text-white transition">Fitur</a><a href="index.html#vibe-grid" class="hover:text-white transition">Vibe Grid</a><a href="collection.html" class="hover:text-white transition font-medium">Collection</a><a href="ratings.html" class="hover:text-white transition">Rating Saya</a><span id="navbar-auth" class="flex items-center gap-3 border-l border-[#333333] pl-3 sm:pl-4"></span>
       </div>
     </nav>
   </header><main class='flex-1'>
@@ -98,6 +98,50 @@
                   class="inline-flex items-center justify-center bg-[#0066cc] hover:bg-[#0071e3] text-white text-[15px] font-medium px-6 py-2.5 rounded-full active:scale-95 transition shadow-sm"
                 >
                   + Tambahkan ke Koleksi Saya
+                </button>
+              </div>
+
+              <!-- Rating Media -->
+              <div class="pt-6 border-t border-[#e0e0e0] space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h3 class="text-[16px] font-semibold text-[#1d1d1f]">
+                    Beri Rating
+                  </h3>
+                  <span id="detail-rating-current" class="text-[12px] text-[#7a7a7a]">Belum dinilai</span>
+                </div>
+                <div id="detail-rating-options" class="flex flex-wrap gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="detail-rating" value="1" class="peer sr-only">
+                    <span class="inline-flex px-3 py-1.5 rounded-full border border-[#e0e0e0] bg-white text-[13px] text-[#1d1d1f] hover:border-[#0066cc] peer-checked:bg-[#0066cc] peer-checked:text-white peer-checked:border-[#0066cc] transition">1 - Sangat Buruk</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="detail-rating" value="2" class="peer sr-only">
+                    <span class="inline-flex px-3 py-1.5 rounded-full border border-[#e0e0e0] bg-white text-[13px] text-[#1d1d1f] hover:border-[#0066cc] peer-checked:bg-[#0066cc] peer-checked:text-white peer-checked:border-[#0066cc] transition">2 - Buruk</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="detail-rating" value="3" class="peer sr-only">
+                    <span class="inline-flex px-3 py-1.5 rounded-full border border-[#e0e0e0] bg-white text-[13px] text-[#1d1d1f] hover:border-[#0066cc] peer-checked:bg-[#0066cc] peer-checked:text-white peer-checked:border-[#0066cc] transition">3 - Cukup</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="detail-rating" value="4" class="peer sr-only">
+                    <span class="inline-flex px-3 py-1.5 rounded-full border border-[#e0e0e0] bg-white text-[13px] text-[#1d1d1f] hover:border-[#0066cc] peer-checked:bg-[#0066cc] peer-checked:text-white peer-checked:border-[#0066cc] transition">4 - Baik</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="detail-rating" value="5" class="peer sr-only">
+                    <span class="inline-flex px-3 py-1.5 rounded-full border border-[#e0e0e0] bg-white text-[13px] text-[#1d1d1f] hover:border-[#0066cc] peer-checked:bg-[#0066cc] peer-checked:text-white peer-checked:border-[#0066cc] transition">5 - Sangat Baik</span>
+                  </label>
+                </div>
+                <p id="detail-rating-login" class="hidden text-[13px] text-[#7a7a7a]">
+                  Silakan <a href="login.html" class="text-[#0066cc] hover:text-[#0071e3] font-medium">login</a> untuk memberi rating.
+                </p>
+                <p id="detail-rating-error" class="hidden text-[13px] text-rose-600" role="alert"></p>
+                <p id="detail-rating-message" class="hidden text-[13px] text-emerald-600" role="status"></p>
+                <button
+                  type="button"
+                  id="detail-rating-save"
+                  class="inline-flex items-center justify-center bg-white border border-[#0066cc] hover:bg-[#0066cc]/5 text-[#0066cc] text-[15px] font-medium px-6 py-2.5 rounded-full active:scale-95 transition"
+                >
+                  Simpan Rating
                 </button>
               </div>
 

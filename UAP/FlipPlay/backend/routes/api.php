@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CreatorStudioController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\RatingController;
 use App\Http\Controllers\UserCollectionController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,12 @@ Route::middleware('auth:api')->group(function (): void {
     Route::get('/users/me/collection', [UserCollectionController::class, 'index']);
     Route::post('/users/me/collection', [UserCollectionController::class, 'store']);
     Route::delete('/users/me/collection/{media}', [UserCollectionController::class, 'destroy']);
+
+    // Rating media milik user yang sedang login.
+    Route::get('/users/me/ratings', [RatingController::class, 'index']);
+    Route::post('/users/me/ratings', [RatingController::class, 'store']);
+    Route::patch('/users/me/ratings/{rating}', [RatingController::class, 'update']);
+    Route::delete('/users/me/ratings/{rating}', [RatingController::class, 'destroy']);
 
     // Urutan wajib: auth:api lebih dulu, lalu role:creator.
     Route::prefix('creator-studio')->middleware('role:creator')->group(function (): void {

@@ -1,4 +1,4 @@
-import { apiFetch } from './api.js';
+import { apiFetch, getToken, showApiError } from './api.js';
 import {
   escapeHtml,
   renderMediaPoster,
@@ -24,7 +24,23 @@ const collectorsList = document.querySelector('#detail-collectors-list');
 const errorTitle = document.querySelector('#error-title');
 const errorDesc = document.querySelector('#error-desc');
 
+const ratingInputs = document.querySelectorAll('input[name="detail-rating"]');
+const ratingCurrentEl = document.querySelector('#detail-rating-current');
+const ratingSaveBtn = document.querySelector('#detail-rating-save');
+const ratingLoginEl = document.querySelector('#detail-rating-login');
+const ratingErrorEl = document.querySelector('#detail-rating-error');
+const ratingMessageEl = document.querySelector('#detail-rating-message');
+
+const RATING_LABELS = {
+  1: 'Sangat Buruk',
+  2: 'Buruk',
+  3: 'Cukup',
+  4: 'Baik',
+  5: 'Sangat Baik',
+};
+
 let currentMedia = null;
+let currentUserRating = null;
 
 async function loadMediaDetail() {
   const mediaId = new URLSearchParams(location.search).get('id') || (detailCard ? detailCard.dataset.mediaId : null);
@@ -58,6 +74,7 @@ async function loadMediaDetail() {
     // Render details
     renderDetail(media);
     contentEl.classList.remove('hidden');
+    await loadUserRating(media.id);
   } catch (err) {
     console.error('Failed to load media detail:', err);
     errorTitle.textContent = 'Gagal Memuat Data';
@@ -125,6 +142,111 @@ function renderCollectors(users) {
       `;
     })
     .join('');
+}
+
+function hideRatingMessages() {
+  ratingErrorEl?.classList.add('hidden');
+  ratingMessageEl?.classList.add('hidden');
+}
+
+function syncRatingUi() {
+  if (!ratingSaveBtn) return;
+
+  const loggedIn = !!getToken();
+  ratingLoginEl?.classList.toggle('hidden', loggedIn);
+
+  ratingInputs.forEach((input) => {
+    input.checked = currentUserRating
+      ? Number(input.value) === Number(currentUserRating.rating)
+      : false;
+  });
+
+  if (ratingCurrentEl) {
+    ratingCurrentEl.textContent = currentUserRating
+      ? `Rating Anda: ${currentUserRating.rating} - ${currentUserRating.label || RATING_LABELS[currentUserRating.rating] || ''}`
+      : 'Belum dinilai';
+  }
+
+  if (!loggedIn) {
+    ratingSaveBtn.textContent = 'Login untuk Memberi Rating';
+  } else {
+    ratingSaveBtn.textContent = currentUserRating ? 'Ubah Rating' : 'Simpan Rating';
+  }
+}
+
+async function loadUserRating(mediaId) {
+  hideRatingMessages();
+  if (!ratingSaveBtn) return;
+
+  if (!getToken()) {
+    currentUserRating = null;
+    syncRatingUi();
+    return;
+  }
+
+  try {
+    const json = await apiFetch('/api/users/me/ratings');
+    currentUserRating = (json.data || []).find((r) => Number(r.media_id) === Number(mediaId)) || null;
+    syncRatingUi();
+  } catch (err) {
+    if (err.status !== 401) showApiError(err, ratingErrorEl);
+  }
+}
+
+ratingInputs.forEach((input) => {
+  input.addEventListener('change', () => {
+    hideRatingMessages();
+    if (!getToken()) {
+      location.href = 'login.html';
+    }
+  });
+});
+
+if (ratingSaveBtn) {
+  ratingSaveBtn.addEventListener('click', async () => {
+    if (!getToken()) {
+      location.href = 'login.html';
+      return;
+    }
+    if (!currentMedia) return;
+
+    const checked = document.querySelector('input[name="detail-rating"]:checked');
+    if (!checked) {
+      hideRatingMessages();
+      ratingErrorEl.textContent = 'Pilih rating 1-5 terlebih dahulu.';
+      ratingErrorEl.classList.remove('hidden');
+      return;
+    }
+
+    const rating = Number(checked.value);
+    ratingSaveBtn.disabled = true;
+    ratingSaveBtn.textContent = 'Menyimpan...';
+    hideRatingMessages();
+
+    try {
+      let json;
+      if (currentUserRating) {
+        json = await apiFetch(`/api/users/me/ratings/${currentUserRating.id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ rating }),
+        });
+      } else {
+        json = await apiFetch('/api/users/me/ratings', {
+          method: 'POST',
+          body: JSON.stringify({ media_id: Number(currentMedia.id), rating }),
+        });
+      }
+      currentUserRating = json.data;
+      syncRatingUi();
+      ratingMessageEl.textContent = `Rating ${currentUserRating.rating} - ${currentUserRating.label || RATING_LABELS[currentUserRating.rating] || ''} berhasil disimpan.`;
+      ratingMessageEl.classList.remove('hidden');
+    } catch (err) {
+      showApiError(err, ratingErrorEl);
+    } finally {
+      ratingSaveBtn.disabled = false;
+      if (ratingSaveBtn.textContent === 'Menyimpan...') syncRatingUi();
+    }
+  });
 }
 
 // Add to collection button listener
