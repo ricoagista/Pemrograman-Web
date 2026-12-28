@@ -1,0 +1,44 @@
+{
+  "_app-CTFAuTgZ.js": {
+    "file": "assets/app-CTFAuTgZ.js",
+    "name": "app"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BpJycsN2.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CGuwnpSf.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/collection.js": {
+    "file": "assets/collection-D-xTSf8W.js",
+    "name": "collection",
+    "src": "resources/js/collection.js",
+    "isEntry": true,
+    "imports": [
+      "_app-CTFAuTgZ.js"
+    ]
+  },
+  "resources/js/detail.js": {
+    "file": "assets/detail-oG0t-wEN.js",
+    "name": "detail",
+    "src": "resources/js/detail.js",
+    "isEntry": true,
+    "imports": [
+      "_app-CTFAuTgZ.js"
+    ]
+  },
+  "resources/js/home.js": {
+    "file": "assets/home-CmU3rTP8.js",
+    "name": "home",
+    "src": "resources/js/home.js",
+    "isEntry": true,
+    "imports": [
+      "_app-CTFAuTgZ.js"
+    ]
+  }
+}

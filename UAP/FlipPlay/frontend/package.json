@@ -1,0 +1,1 @@
+{"name":"flipplay-frontend","private":true,"scripts":{"start":"npx http-server . -p 5173 -c-1"},"devDependencies":{"http-server":"^14.1.1"}}
