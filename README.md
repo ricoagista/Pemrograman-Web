@@ -11,12 +11,12 @@ Repository dokumentasi praktikum mata kuliah **Pemrograman Web**, berisi materi,
 
 FlipPlay adalah aplikasi katalog media dengan backend Laravel REST API + JWT dan frontend HTML/CSS/JavaScript statis. Backend menyediakan autentikasi berbasis role, katalog media, koleksi user, serta Creator Studio untuk upload dan pengelolaan media.
 
-Proyek aktif: [`modul_6/Demo`](./modul_6/Demo/).
+Proyek aktif: [`UAP/FlipPlay`](./UAP/FlipPlay/).
 
 ### Instalasi dan konfigurasi
 
 ```powershell
-cd modul_6/Demo/backend
+cd UAP/FlipPlay/backend
 composer install
 copy .env.example .env
 New-Item database/database.sqlite -ItemType File
@@ -44,7 +44,7 @@ npm install
 npm start
 ```
 
-Frontend tersedia di `http://127.0.0.1:5173`; skrip `modul_6/Demo/start-demo.ps1` juga dapat menjalankan keduanya. Detail API dan tes E2E ada di [README Demo](./modul_6/Demo/README.md).
+Frontend tersedia di `http://127.0.0.1:5173`; skrip `UAP/FlipPlay/start-demo.ps1` juga dapat menjalankan keduanya. Detail API dan tes E2E ada di [README FlipPlay](./UAP/FlipPlay/README.md).
 
 ### Fitur yang tersedia
 
@@ -52,4 +52,4 @@ Frontend tersedia di `http://127.0.0.1:5173`; skrip `modul_6/Demo/start-demo.ps1
 - User dapat registrasi, login/logout, melihat profil, dan mengelola koleksi media.
 - Creator dapat login menggunakan akun creator, melihat media studio, menambah media dengan upload file, mengubah, dan menghapus media.
 
-Akun seed tersedia di README Demo. Jangan commit `.env` atau secret JWT; gunakan `.env.example` sebagai template.
+Akun seed tersedia di README FlipPlay. Jangan commit `.env` atau secret JWT; gunakan `.env.example` sebagai template.
