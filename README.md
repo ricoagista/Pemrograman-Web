@@ -23,7 +23,7 @@ Repository dokumentasi praktikum mata kuliah **Pemrograman Web**, berisi materi,
 
 - [`modul_0/`](./modul_0/) sampai [`modul_6/`](./modul_6/): materi dan praktik setiap modul.
 - [`UAP/`](./UAP/): proyek Ujian Akhir Praktikum.
-- [`Tugas/`](./Tugas/): tugas praktikum dan final project.
+- Tugas praktikum dan final project didokumentasikan pada folder modul terkait atau UAP.
 
 ## Daftar Modul
 
