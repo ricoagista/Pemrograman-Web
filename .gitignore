@@ -16,3 +16,6 @@ Thumbs.db
 *.pid
 *.phpunit.result.cache
 preflight.out
+
+# Backup folder
+modul_6/Demo_backup_sebelum_pisah/

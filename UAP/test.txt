@@ -1,0 +1,28 @@
+b1 rating: media rating engagement
+
+kebutuhan fitur
+praktikan wajib mengembangkan fungsi berikut
+
+1. memberikan rating
+pengguna dapat memilih media dan katalog flipplay dan memberikan nilai rating
+2. melihat rating pribadi
+pengguna dapat melihat daftar rating yang pernah diberikan terhadap media
+3. mengubah rating
+pengguna dapat mengubah nilai rating yang sebelumnya telah diberikan
+4. menghapus rating
+pengguna dapat menghapus rating miliknya terhadap suatu media
+
+aturan bisnis: business rules
+
+1. nilai rating hanya berupa bilangan bulat dari 1 sampai 5 (sangat buruk, buruk, cukup, baik, sangat baik)
+2. setiap pengguna hanya boleh memberikan satu rating terhadap satu media
+3. sistem wajib menolak nilai rating yang tidak sesuai ketentuan dan penambahan rating duplikat untuk kombinasi pengguna dan media yang sama
+4. pengguna hanya dapat melihat, mengubah dan menghapus rating miliknya sendiri
+
+ketentuan teknis
+
+1. buat satu tabel baru untuk menyimpan data rating beserta data relasinya yang relevan
+2. data rating harus memiliki relasi dengan tabel pengguna dan media
+3. identitas pengguna diperoleh dari pengguna yang sedang autentikasi
+4. seluruh operasi rating dilakukan melalui api yang terhubung dengan frontend
+5. tidak diperlukan fitur perhitungan rata-rata rating, statistik rating, maupun peringkat media
