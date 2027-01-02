@@ -1,25 +1,61 @@
 # Modul 6 — Integrasi Frontend, Dokumentasi, dan Deployment
 
-README ini menjelaskan materi dan berkas pada folder **modul_6**.
+Dokumentasi detail **Pemrograman Web** untuk folder `modul_6/`.
 
 ## Daftar Isi
 
 - [Tujuan](#tujuan)
-- [Isi Folder](#isi-folder)
+- [Materi dan Isi Folder](#materi-dan-isi-folder)
+- [Persiapan](#persiapan)
+- [Cara Menggunakan](#cara-menggunakan)
+- [Struktur Praktik](#struktur-praktik)
 - [Catatan](#catatan)
 
 ## Tujuan
 
-Materi pada bagian ini membahas **Integrasi Frontend, Dokumentasi, dan Deployment** sesuai praktikum. Gunakan PDF sebagai referensi utama dan berkas latihan/proyek sebagai contoh implementasi.
+Bagian ini membahas **Integrasi Frontend, Dokumentasi, dan Deployment**. Baca PDF terlebih dahulu, kemudian gunakan file latihan, codelab, demo, atau notebook untuk mengikuti praktik secara bertahap.
 
-## Isi Folder
+## Materi dan Isi Folder
 
-- `Codelab`
-- `Demo`
-- `Modul 6 - Integrasi Frontend, Dokumentasi & Deployment.pdf`
+- [`Codelab`](./Codelab)
+- [`Demo`](./Demo)
+- [`Modul 6 - Integrasi Frontend, Dokumentasi & Deployment.pdf`](./Modul%206%20-%20Integrasi%20Frontend,%20Dokumentasi%20&%20Deployment.pdf)
+
+## Persiapan
+
+Gunakan PHP 8.2+, Composer, Node.js/npm, dan Laravel untuk proyek backend.
+
+## Cara Menggunakan
+
+Untuk folder yang berisi Laravel backend, masuk ke folder backend terlebih dahulu:
+
+```bash
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+Untuk frontend berbasis npm:
+
+```bash
+npm install
+npm run dev
+```
+
+Ikuti README pada subfolder `Codelab/` atau `Demo/` jika tersedia karena konfigurasi setiap proyek dapat berbeda.
+
+## Struktur Praktik
+
+- **Materi PDF**: teori, tujuan, dan instruksi praktikum.
+- **Codelab/Assignment**: latihan yang dikerjakan mengikuti langkah modul.
+- **Demo**: contoh implementasi atau hasil demonstrasi.
+- **UAP**: materi dan berkas ujian akhir praktikum.
 
 ## Catatan
 
-- Jalankan atau buka berkas sesuai ekstensi dan tools yang digunakan pada mata kuliah.
-- Berkas konfigurasi lokal dan dependency tidak perlu di-commit.
-- Detail khusus proyek tersedia pada README di dalam subfolder proyek jika ada.
+- Gunakan nama file dan folder sesuai struktur repository.
+- Simpan hasil kerja pada salinan file, bukan pada materi asli.
+- Jangan memasukkan `.env`, credential, `node_modules`, `vendor`, cache, atau log runtime ke repository.
+- Jika sebuah subfolder memiliki README sendiri, README tersebut menjadi panduan paling spesifik untuk proyeknya.
